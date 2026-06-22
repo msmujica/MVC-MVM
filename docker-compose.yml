@@ -11,7 +11,7 @@ services:
     volumes:
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
 
-  app:
+  mvc:
     build: ./MVC
     container_name: mvc_tareas_app
     restart: always
@@ -26,4 +26,21 @@ services:
       DB_NAME: db_Tareas
     volumes:
       - ./MVC:/app
+      - /app/node_modules
+
+  mvvm:
+    build: ./MVVM
+    container_name: mvvm_tareas_app
+    restart: always
+    ports:
+      - "3001:3000"
+    depends_on:
+      - mysql
+    environment:
+      DB_HOST: mysql
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: db_Tareas
+    volumes:
+      - ./MVVM:/app
       - /app/node_modules
