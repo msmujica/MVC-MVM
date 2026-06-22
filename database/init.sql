@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS db_Tareas;
+
+USE db_Tareas;
+
+CREATE TABLE IF NOT EXISTS tareas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    descripcion VARCHAR(100) NOT NULL,
+    completada BOOLEAN NOT NULL DEFAULT false
+);

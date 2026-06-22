@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MVC - Lista de Tareas</title>
+    <link rel="stylesheet" href="/Styles/style.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="card">
+            <h1>Lista de Tareas</h1>
+
+            <form id="formTarea" class="formulario">
+                <input 
+                    type="text" 
+                    id="descripcion"
+                    placeholder="Escribí una nueva tarea"
+                >
+
+                <button type="submit">Agregar</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Tareas registradas</h2>
+            <div id="listaTareas"></div>
+        </section>
+    </main>
+
+    <script src="/JS/tareas.js"></script>
+</body>
+</html>
